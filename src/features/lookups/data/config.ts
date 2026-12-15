@@ -95,7 +95,10 @@ const lookupConfigs: LookupConfig[] = [
     slug: 'stone-categories',
     title: 'Stone categories',
     description: 'Fees are per tier; unpriced tiers cannot be billed.',
-    extraFields: [{ key: 'price', label: 'Identification fee', type: 'money' }],
+    extraFields: [
+      { key: 'price', label: 'Gem identification fee', type: 'money' },
+      { key: 'grading_price', label: 'Gem grading fee', type: 'money' },
+    ],
   },
   {
     resource: 'stone-types',
@@ -129,6 +132,32 @@ const lookupConfigs: LookupConfig[] = [
         label: 'Species',
         type: 'select',
         optionsFrom: 'species',
+        required: true,
+      },
+    ],
+  },
+  {
+    resource: 'clarity-type-rules',
+    slug: 'clarity-type-rules',
+    title: 'Clarity type rules',
+    description: 'Maps species and varieties to their clarity type.',
+    extraFields: [
+      {
+        key: 'species',
+        label: 'Species',
+        type: 'select',
+        optionsFrom: 'species',
+        required: true,
+      },
+      {
+        key: 'clarity_type',
+        label: 'Clarity type',
+        type: 'select',
+        options: [
+          { value: 'I', label: 'Type I' },
+          { value: 'II', label: 'Type II' },
+          { value: 'III', label: 'Type III' },
+        ],
         required: true,
       },
     ],

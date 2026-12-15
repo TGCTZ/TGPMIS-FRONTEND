@@ -69,6 +69,7 @@ describe('report navigation', () => {
     expect(mainPageBadges.map((item) => item.url)).toEqual([
       '/identification',
       '/identification-reports',
+      '/grading',
       '/bills',
     ])
   })

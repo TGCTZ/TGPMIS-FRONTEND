@@ -25,6 +25,13 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { DialogBody } from '@/components/dialog-body'
 import { createOrder, updateOrder } from '../data/api'
@@ -59,6 +66,9 @@ const orderFormSchema = z
       .min(1, 'Received date is required.')
       .refine(isIsoDate, 'Enter a valid date as dd/mm/yyyy.'),
     stone_count: z.string().min(1, 'How many stones were submitted?'),
+    service_type: z
+      .enum(['identification', 'grading'])
+      .default('identification'),
   })
   .superRefine((values, ctx) => {
     if (values.mode === 'existing') {
@@ -125,6 +135,7 @@ export function OrderMutateDialog({
       ...BLANK_CUSTOMER,
       received_date: today(),
       stone_count: '1',
+      service_type: 'identification',
     },
   })
 
@@ -137,6 +148,7 @@ export function OrderMutateDialog({
       ...BLANK_CUSTOMER,
       received_date: currentRow?.received_date ?? today(),
       stone_count: currentRow ? String(currentRow.stone_count) : '1',
+      service_type: currentRow?.service_type ?? 'identification',
     })
   }, [open, currentRow, form])
 
@@ -161,6 +173,7 @@ export function OrderMutateDialog({
         ...who,
         received_date: values.received_date,
         stone_count: Number(values.stone_count),
+        service_type: values.service_type,
       }
 
       return currentRow
@@ -248,6 +261,33 @@ export function OrderMutateDialog({
                 <CustomerPicker allowCreate={!isEdit} />
 
                 <div className='grid gap-4 sm:grid-cols-2'>
+                  <FormField
+                    control={form.control}
+                    name='service_type'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Service</FormLabel>
+                        <Select
+                          value={field.value}
+                          onValueChange={field.onChange}
+                          disabled={Boolean(currentRow?.bill_number)}
+                        >
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder='Select a service' />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value='identification'>
+                              Gem identification
+                            </SelectItem>
+                            <SelectItem value='grading'>Gem grading</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   <FormField
                     control={form.control}
                     name='received_date'

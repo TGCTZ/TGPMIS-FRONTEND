@@ -65,6 +65,8 @@ const RESOURCE_MODELS = {
     app: 'identification',
     model: 'identificationreport',
   },
+  'grading-reports': { app: 'grading', model: 'gradingreport' },
+  'clarity-type-rules': { app: 'grading', model: 'claritytyperule' },
   'instruments-used': { app: 'identification', model: 'instrumentused' },
 
   // Certification.
@@ -131,6 +133,7 @@ export const PERMISSIONS = {
   holdOrder: 'orders.hold_order',
   generateBill: 'billing.generate_bill',
   finalizeReport: 'identification.finalize_report',
+  finalizeGradingReport: 'grading.finalize_gradingreport',
   editFinalizedReport: 'identification.edit_finalized_report',
   issueCertificate: 'certificates.issue_certificate',
 

@@ -24,6 +24,10 @@ export const certificateSchema = z.object({
   customer_name: z.string().nullable().default(null),
   customer_phone: z.string().nullable().default(null),
   report: z.number().nullable().default(null),
+  grading_report: z.number().nullable().default(null),
+  certificate_type: z
+    .enum(['identification', 'grading'])
+    .default('identification'),
   report_number: z.string().nullable().default(null),
 
   certificate_number: z.string(),
@@ -60,6 +64,7 @@ export const certificateSchema = z.object({
       })
     )
     .default([]),
+  grading_snapshot: z.record(z.string(), z.string()).default({}),
   /** The lab's full instrument list with this certificate's ticks, as the PDF prints it. */
   instrument_checklist: z
     .array(z.object({ name: z.string(), used: z.boolean() }))

@@ -28,6 +28,7 @@ import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders/index'
 import { Route as AuthenticatedIdentificationIndexRouteImport } from './routes/_authenticated/identification/index'
 import { Route as AuthenticatedIdentificationReportsIndexRouteImport } from './routes/_authenticated/identification-reports/index'
+import { Route as AuthenticatedGradingIndexRouteImport } from './routes/_authenticated/grading/index'
 import { Route as AuthenticatedCustomersIndexRouteImport } from './routes/_authenticated/customers/index'
 import { Route as AuthenticatedCertificatesIndexRouteImport } from './routes/_authenticated/certificates/index'
 import { Route as AuthenticatedBillsIndexRouteImport } from './routes/_authenticated/bills/index'
@@ -141,6 +142,12 @@ const AuthenticatedIdentificationReportsIndexRoute =
     path: '/identification-reports/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedGradingIndexRoute =
+  AuthenticatedGradingIndexRouteImport.update({
+    id: '/grading/',
+    path: '/grading/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCustomersIndexRoute =
   AuthenticatedCustomersIndexRouteImport.update({
     id: '/customers/',
@@ -217,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/bills/': typeof AuthenticatedBillsIndexRoute
   '/certificates/': typeof AuthenticatedCertificatesIndexRoute
   '/customers/': typeof AuthenticatedCustomersIndexRoute
+  '/grading/': typeof AuthenticatedGradingIndexRoute
   '/identification-reports/': typeof AuthenticatedIdentificationReportsIndexRoute
   '/identification/': typeof AuthenticatedIdentificationIndexRoute
   '/orders/': typeof AuthenticatedOrdersIndexRoute
@@ -246,6 +254,7 @@ export interface FileRoutesByTo {
   '/bills': typeof AuthenticatedBillsIndexRoute
   '/certificates': typeof AuthenticatedCertificatesIndexRoute
   '/customers': typeof AuthenticatedCustomersIndexRoute
+  '/grading': typeof AuthenticatedGradingIndexRoute
   '/identification-reports': typeof AuthenticatedIdentificationReportsIndexRoute
   '/identification': typeof AuthenticatedIdentificationIndexRoute
   '/orders': typeof AuthenticatedOrdersIndexRoute
@@ -278,6 +287,7 @@ export interface FileRoutesById {
   '/_authenticated/bills/': typeof AuthenticatedBillsIndexRoute
   '/_authenticated/certificates/': typeof AuthenticatedCertificatesIndexRoute
   '/_authenticated/customers/': typeof AuthenticatedCustomersIndexRoute
+  '/_authenticated/grading/': typeof AuthenticatedGradingIndexRoute
   '/_authenticated/identification-reports/': typeof AuthenticatedIdentificationReportsIndexRoute
   '/_authenticated/identification/': typeof AuthenticatedIdentificationIndexRoute
   '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
@@ -310,6 +320,7 @@ export interface FileRouteTypes {
     | '/bills/'
     | '/certificates/'
     | '/customers/'
+    | '/grading/'
     | '/identification-reports/'
     | '/identification/'
     | '/orders/'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
     | '/bills'
     | '/certificates'
     | '/customers'
+    | '/grading'
     | '/identification-reports'
     | '/identification'
     | '/orders'
@@ -370,6 +382,7 @@ export interface FileRouteTypes {
     | '/_authenticated/bills/'
     | '/_authenticated/certificates/'
     | '/_authenticated/customers/'
+    | '/_authenticated/grading/'
     | '/_authenticated/identification-reports/'
     | '/_authenticated/identification/'
     | '/_authenticated/orders/'
@@ -531,6 +544,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIdentificationReportsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grading/': {
+      id: '/_authenticated/grading/'
+      path: '/grading'
+      fullPath: '/grading/'
+      preLoaderRoute: typeof AuthenticatedGradingIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/customers/': {
       id: '/_authenticated/customers/'
       path: '/customers'
@@ -629,6 +649,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBillsIndexRoute: typeof AuthenticatedBillsIndexRoute
   AuthenticatedCertificatesIndexRoute: typeof AuthenticatedCertificatesIndexRoute
   AuthenticatedCustomersIndexRoute: typeof AuthenticatedCustomersIndexRoute
+  AuthenticatedGradingIndexRoute: typeof AuthenticatedGradingIndexRoute
   AuthenticatedIdentificationReportsIndexRoute: typeof AuthenticatedIdentificationReportsIndexRoute
   AuthenticatedIdentificationIndexRoute: typeof AuthenticatedIdentificationIndexRoute
   AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
@@ -650,6 +671,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBillsIndexRoute: AuthenticatedBillsIndexRoute,
   AuthenticatedCertificatesIndexRoute: AuthenticatedCertificatesIndexRoute,
   AuthenticatedCustomersIndexRoute: AuthenticatedCustomersIndexRoute,
+  AuthenticatedGradingIndexRoute: AuthenticatedGradingIndexRoute,
   AuthenticatedIdentificationReportsIndexRoute:
     AuthenticatedIdentificationReportsIndexRoute,
   AuthenticatedIdentificationIndexRoute: AuthenticatedIdentificationIndexRoute,

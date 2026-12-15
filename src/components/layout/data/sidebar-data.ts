@@ -56,6 +56,7 @@ const identificationFeed = countQuery('/orders/identification-count')
 const findingsFeed = countQuery('/identification-reports/workflow-feed', {
   source: 'waiting',
 })
+const gradingFeed = countQuery('/grading-reports/worklist')
 const billingFeed = countQuery('/bills/workflow-feed', { source: 'waiting' })
 
 /** The whole navigation tree, unfiltered - `filterNavGroups` narrows it per user. */
@@ -124,6 +125,13 @@ export const sidebarData: SidebarData = {
           icon: FlaskConical,
           permission: perm('identification-reports', 'view'),
           count: findingsFeed,
+        },
+        {
+          title: 'Gem Grading',
+          url: '/grading',
+          icon: FlaskConical,
+          permission: perm('grading-reports', 'view'),
+          count: gradingFeed,
         },
       ],
     },

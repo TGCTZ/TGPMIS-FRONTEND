@@ -19,6 +19,7 @@ export const orderSchema = z.object({
   customer_detail: customerSchema.nullable().default(null),
   received_date: z.string(),
   stone_count: z.number().default(0),
+  service_type: z.enum(['identification', 'grading']).default('identification'),
   identified_count: z.number().default(0),
   /**
    * What the next stone identified here will be called — numeric for new

@@ -73,90 +73,149 @@ export function CertificateViewDialog({
           )}
 
           <div className='space-y-3'>
-            <h3 className='text-sm font-medium'>What the document says</h3>
+            <h3 className='text-sm font-medium'>
+              {certificate.certificate_type === 'grading'
+                ? 'Gem grading result'
+                : 'What the document says'}
+            </h3>
             <DefinitionList
               items={[
-                { label: 'Stone type', value: certificate.stone_type_snapshot },
-                {
-                  label: 'Weight',
-                  value: `${formatCertificateMeasurement(certificate.weight_snapshot) ?? ''} ${weightUnit}`,
-                },
-                { label: 'Species', value: certificate.species_snapshot },
-                { label: 'Variety', value: certificate.variety_snapshot },
-                { label: 'Colour', value: certificate.color_snapshot },
-                { label: 'Shape / cut', value: certificate.shape_cut_snapshot },
-                { label: 'Origin', value: certificate.origin_snapshot },
-                { label: 'Nature', value: certificate.nature_type_snapshot },
-                { label: 'Treatment', value: certificate.treatment_snapshot },
-                {
-                  label: 'Transparency',
-                  value: certificate.transparency_snapshot,
-                },
-                {
-                  label: 'Optic character',
-                  value: certificate.optic_character_snapshot,
-                },
-                {
-                  label: 'Refractive index',
-                  value: certificate.refractive_index_snapshot,
-                },
-                {
-                  label: 'Specific gravity',
-                  value: formatCertificateMeasurement(
-                    certificate.specific_gravity_snapshot
-                  ),
-                },
-                { label: 'Gemmologist 1', value: certificate.gemmologist },
-                { label: 'Gemmologist 2', value: certificate.gemmologist_two },
-                {
-                  label: 'From report',
-                  value:
-                    certificate.report_number_snapshot ||
-                    certificate.report_number,
-                },
-                {
-                  label: 'Comments',
-                  value: certificate.comments_snapshot,
-                  wide: true,
-                },
+                ...(certificate.certificate_type === 'grading'
+                  ? [
+                      {
+                        label: 'Stone name',
+                        value: certificate.grading_snapshot.stone_name,
+                      },
+                      {
+                        label: 'Color grade',
+                        value: certificate.grading_snapshot.overall_color_grade,
+                      },
+                      {
+                        label: 'Tone / hue / saturation',
+                        value: `${certificate.grading_snapshot.tone ?? ''} / ${certificate.grading_snapshot.hue ?? ''} / ${certificate.grading_snapshot.saturation ?? ''}`,
+                      },
+                      {
+                        label: 'Clarity type / grade',
+                        value: `${certificate.grading_snapshot.clarity_type ?? ''} / ${certificate.grading_snapshot.clarity_grade ?? ''}`,
+                      },
+                      {
+                        label: 'Cut grade',
+                        value: certificate.grading_snapshot.brilliant_grade,
+                      },
+                      {
+                        label: 'Depth %',
+                        value:
+                          certificate.grading_snapshot.total_depth_percentage,
+                      },
+                      {
+                        label: 'Analysis',
+                        value: certificate.grading_snapshot.analysis_notes,
+                        wide: true,
+                      },
+                    ]
+                  : [
+                      {
+                        label: 'Stone type',
+                        value: certificate.stone_type_snapshot,
+                      },
+                      {
+                        label: 'Weight',
+                        value: `${formatCertificateMeasurement(certificate.weight_snapshot) ?? ''} ${weightUnit}`,
+                      },
+                      { label: 'Species', value: certificate.species_snapshot },
+                      { label: 'Variety', value: certificate.variety_snapshot },
+                      { label: 'Colour', value: certificate.color_snapshot },
+                      {
+                        label: 'Shape / cut',
+                        value: certificate.shape_cut_snapshot,
+                      },
+                      { label: 'Origin', value: certificate.origin_snapshot },
+                      {
+                        label: 'Nature',
+                        value: certificate.nature_type_snapshot,
+                      },
+                      {
+                        label: 'Treatment',
+                        value: certificate.treatment_snapshot,
+                      },
+                      {
+                        label: 'Transparency',
+                        value: certificate.transparency_snapshot,
+                      },
+                      {
+                        label: 'Optic character',
+                        value: certificate.optic_character_snapshot,
+                      },
+                      {
+                        label: 'Refractive index',
+                        value: certificate.refractive_index_snapshot,
+                      },
+                      {
+                        label: 'Specific gravity',
+                        value: formatCertificateMeasurement(
+                          certificate.specific_gravity_snapshot
+                        ),
+                      },
+                      {
+                        label: 'Gemmologist 1',
+                        value: certificate.gemmologist,
+                      },
+                      {
+                        label: 'Gemmologist 2',
+                        value: certificate.gemmologist_two,
+                      },
+                      {
+                        label: 'From report',
+                        value:
+                          certificate.report_number_snapshot ||
+                          certificate.report_number,
+                      },
+                      {
+                        label: 'Comments',
+                        value: certificate.comments_snapshot,
+                        wide: true,
+                      },
+                    ]),
               ]}
             />
           </div>
 
-          <Separator />
+          {certificate.certificate_type !== 'grading' && <Separator />}
 
-          <div className='space-y-3'>
-            <h3 className='text-sm font-medium'>Instruments used</h3>
-            {certificate.instrument_checklist.length === 0 ? (
-              <p className='rounded-md border border-dashed p-4 text-sm text-muted-foreground'>
-                No instruments recorded.
-              </p>
-            ) : (
-              <ul className='divide-y rounded-md border'>
-                {certificate.instrument_checklist.map((instrument) => (
-                  <li
-                    key={instrument.name}
-                    className='flex items-center gap-2 p-3'
-                  >
-                    {instrument.used ? (
-                      <SquareCheck className='size-4 text-primary' />
-                    ) : (
-                      <Square className='size-4 text-muted-foreground' />
-                    )}
-                    <span
-                      className={
-                        instrument.used
-                          ? 'text-sm font-medium'
-                          : 'text-sm text-muted-foreground'
-                      }
+          {certificate.certificate_type !== 'grading' && (
+            <div className='space-y-3'>
+              <h3 className='text-sm font-medium'>Instruments used</h3>
+              {certificate.instrument_checklist.length === 0 ? (
+                <p className='rounded-md border border-dashed p-4 text-sm text-muted-foreground'>
+                  No instruments recorded.
+                </p>
+              ) : (
+                <ul className='divide-y rounded-md border'>
+                  {certificate.instrument_checklist.map((instrument) => (
+                    <li
+                      key={instrument.name}
+                      className='flex items-center gap-2 p-3'
                     >
-                      {instrument.name}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+                      {instrument.used ? (
+                        <SquareCheck className='size-4 text-primary' />
+                      ) : (
+                        <Square className='size-4 text-muted-foreground' />
+                      )}
+                      <span
+                        className={
+                          instrument.used
+                            ? 'text-sm font-medium'
+                            : 'text-sm text-muted-foreground'
+                        }
+                      >
+                        {instrument.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
 
           <Separator />
 
