@@ -113,14 +113,14 @@ export const sidebarData: SidebarData = {
       permission: PERMISSIONS.moduleIdentification,
       items: [
         {
-          title: 'Identification',
+          title: 'Identify Stones',
           url: '/identification',
           icon: Microscope,
           permission: [perm('orders', 'view'), perm('stones', 'view')],
           count: identificationFeed,
         },
         {
-          title: 'Findings',
+          title: 'Gem ID',
           url: '/identification-reports',
           icon: FlaskConical,
           permission: perm('identification-reports', 'view'),

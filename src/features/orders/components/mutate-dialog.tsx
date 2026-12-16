@@ -25,13 +25,6 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { DialogBody } from '@/components/dialog-body'
 import { createOrder, updateOrder } from '../data/api'
@@ -263,27 +256,13 @@ export function OrderMutateDialog({
                 <div className='grid gap-4 sm:grid-cols-2'>
                   <FormField
                     control={form.control}
-                    name='service_type'
+                    name='stone_count'
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Service</FormLabel>
-                        <Select
-                          value={field.value}
-                          onValueChange={field.onChange}
-                          disabled={Boolean(currentRow?.bill_number)}
-                        >
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder='Select a service' />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value='identification'>
-                              Gem identification
-                            </SelectItem>
-                            <SelectItem value='grading'>Gem grading</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <FormLabel>Stones submitted</FormLabel>
+                        <FormControl>
+                          <Input type='number' min='1' step='1' {...field} />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -305,21 +284,38 @@ export function OrderMutateDialog({
                       </FormItem>
                     )}
                   />
-
-                  <FormField
-                    control={form.control}
-                    name='stone_count'
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Stones submitted</FormLabel>
-                        <FormControl>
-                          <Input type='number' min='1' step='1' {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
                 </div>
+                <FormField
+                  control={form.control}
+                  name='service_type'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Service</FormLabel>
+                      <div className='grid grid-cols-2 gap-2'>
+                        {[
+                          ['identification', 'Gem identification'],
+                          ['grading', 'Gem grading'],
+                        ].map(([value, label]) => {
+                          const selected = field.value === value
+                          return (
+                            <Button
+                              key={value}
+                              type='button'
+                              variant={selected ? 'default' : 'outline'}
+                              aria-pressed={selected}
+                              disabled={Boolean(currentRow?.bill_number)}
+                              onClick={() => field.onChange(value)}
+                              className='w-full'
+                            >
+                              {label}
+                            </Button>
+                          )
+                        })}
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </fieldset>
             </form>
           </Form>
